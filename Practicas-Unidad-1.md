@@ -26,12 +26,27 @@ de forma mas cómoda con la sintaxis del lenguaje ensamblador.
 
 ![Captura de pantalla de 2023-05-29 23-38-21](https://github.com/ChemsJam/Lenguajes-de-interfaz/assets/111895521/fe500e75-8ba5-46a3-9899-d2a8f9902f33)
 
-## Resultados
+Por ultimo escribimos el código necesario para llevar acabo nuestro primer "Hola mundo".
+![Captura de pantalla de 2023-05-30 09-12-42](https://github.com/ChemsJam/Lenguajes-de-interfaz/assets/111895521/8fc90fa7-bc2b-42e3-b3ce-65c4a0a99ebf)
 
+Para finalizar, escribimos en la consola de código las siguientes lineas:
+1.- `nasm -f elf64 Practica1.asm`
+2.- `ld -o Practica1 Practica1.o`   
+3.- `./Practica1`
+ 
+    ## Resultados
+Como resultado de todo el anterior procedimiento llegamos al punto, donde se imprimió en la terminal "Hola, Mundo" o en mi caso "Hello, world!"
 
 ## Análisis
+Es sumamente confuso, pero no es imposible entender este lenguaje.
 
 ## Conclusiones
+Es sumamente difícil de adaptarse a este lenguaje de bajo nivel, ya que no es algo similar a los lenguajes de alto nivel
+derivados del lenguaje `C`, que hemos utilizado, pero creo que se puede llegar al punto de entenderlo almenos decentemente.
 
 ## Referencias
+Burn, I. (2022, 17 mayo). Ensamblador NASM: qué es y cómo utilizar en Linux y Windows. https://es.ccm.net/ordenadores/programacion/2206-compilar-un-programa-ensamblador-con-nasm/
 
+Garai, J. (2011, 15 septiembre). Instalar las Build Essential en Ubuntu. nireleku. https://www.nireleku.com/2011/09/instalar-las-build-essential-en-ubuntu/
+
+BraisJorge. (2016, 3 noviembre). Ubuntu para Principiantes | El Terminal. YouTube. https://www.youtube.com/watch?v=3JDNfx8t9kA
