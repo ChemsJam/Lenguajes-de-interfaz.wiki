@@ -22,8 +22,11 @@ Finalmente, escribimos el código necesario para realizar nuestro primer "Hola m
 ![Captura de pantalla de 2023-05-30 09-12-42](https://github.com/ChemsJam/Lenguajes-de-interfaz/assets/111895521/8fc90fa7-bc2b-42e3-b3ce-65c4a0a99ebf)
 
 Para finalizar, escribimos en la consola de código las siguientes lineas:
+
 1.- `nasm -f elf64 Practica1.asm`
+
 2.- `ld -o Practica1 Practica1.o`   
+
 3.- `./Practica1`
 
 ## Resultados
