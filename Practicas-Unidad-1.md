@@ -31,6 +31,7 @@ Para finalizar, escribimos en la consola de código las siguientes lineas:
 
 ## Resultados
 ![image](https://github.com/ChemsJam/Lenguajes-de-interfaz/assets/111895521/317506d5-0bba-486f-84e2-494081014c50)
+
 Luego de seguir los pasos de instalación y configuración, logramos compilar y ejecutar con éxito el programa "Hola mundo" en ensamblador. Al ejecutar el programa, se mostró el mensaje "Hola, Mundo" en la terminal, confirmando que el programa funcionaba correctamente.
 
 ## Análisis
