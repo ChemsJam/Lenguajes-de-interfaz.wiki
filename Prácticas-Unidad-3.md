@@ -188,7 +188,43 @@ Conocer y aplicar las estructuras de control en lenguaje ensamblador de manera s
 Los saltos condicionales en ensamblador son instrucciones que permiten al programa tomar diferentes caminos o "saltar" a diferentes secciones de código, dependiendo de una condición específica. Estas condiciones se basan en el estado de los registros o flags del procesador, que se modifican por instrucciones previas.
 
 ## Metodología
-``````
+```
+section .bss
+resultado resb 1
+
+section .text
+global _start
+
+_start:
+mov eax, 5
+mov ebx, 9
+
+cmp eax, 6
+jz funcionif
+jnz funcionelse
+
+funcionif:
+mov ebx, 1
+jmp salir
+
+funcionelse:
+mov ebx, 0
+jmp salir
+
+salir:
+add ebx, 48
+mov [resultado], ebx
+
+mov eax, 4
+mov ebx, 1
+mov evx, resultado
+mov edx, 1
+int 0x80
+
+mov eax, 1
+mov ebx, 0
+int 0x80
+```
 
 Se define una variable llamada "resultado" de un byte de tamaño.
 Se declara la etiqueta "_start" como el punto de entrada del programa.
@@ -202,8 +238,11 @@ La etiqueta "salir" agrega 48 al valor de ebx para convertirlo en el código ASC
 Se utilizan las llamadas al sistema int 0x80 para imprimir el valor de la variable resultado en la consola.
 Se establecen los valores de eax, ebx, ecx y edx para indicar que se escribirá en la consola el valor de resultado.
 Se utiliza la llamada al sistema int 0x80 para salir del programa, con eax establecido en 1 para indicar que el programa se está cerrando y ebx establecido en 0 para indicar que no se produjo un error.
-Resultado
-image
+
+## Resultado
+```
+0
+```
 
 Análisis
 Se usaron los saltos condicionales para implementar la estructura if/else de lenguajes de alto nivel.
@@ -211,18 +250,53 @@ Se usaron los saltos condicionales para implementar la estructura if/else de len
 Conclusión
 En conclusión, los saltos condicionales son fundamentales para la implementación de estructuras de control de flujo en lenguaje ensamblador, como el condicional if/else. A través de la comparación de valores y la utilización de instrucciones como jz y jnz, se pueden tomar decisiones en función del resultado de las comparaciones y saltar a diferentes partes del programa para ejecutar diferentes acciones. De esta manera, se pueden crear programas más complejos y con mayor funcionalidad en lenguaje ensamblador.
 
-Practica #5 - For
-Resumen
+# Practica #5 - For
+## Resumen
 Este código es un programa que utiliza un bucle para hacer algunas operaciones matemáticas simples y luego mostrar los resultados en la pantalla. Se utilizan diferentes instrucciones para sumar y restar valores y se utilizan llamadas al sistema para imprimir los resultados en la consola. En resumen, el programa muestra cómo se pueden utilizar las instrucciones básicas de ensamblador para realizar operaciones matemáticas y mostrar los resultados en la pantalla.
 
-Objetivo
+## Objetivo
 Conocer y aplicar las estructuras de control en lenguaje ensamblador de manera similar a como sucedería en otros lenguajes de programación.
 
-Introducción
+## Introducción
 La instrucción "loop" es una instrucción de control de flujo en lenguaje ensamblador que se utiliza para crear bucles. Esta instrucción se utiliza para repetir un bloque de código un número específico de veces, controlando el número de iteraciones mediante la decrementación de un contador en cada iteración. La instrucción loop se utiliza a menudo junto con la instrucción cmp para comparar el contador con un valor límite y controlar así el número de veces que se ejecuta el bucle. Esta instrucción es muy útil para implementar estructuras de control de flujo complejas en lenguaje ensamblador y para optimizar el rendimiento de los programas.
 
-Metodología
-carbon (3)
+## Metodología
+```
+section .bss
+resultado resb 1
+
+section .text
+global _start
+
+_start:
+
+mov ecx, 3
+mov eax, 0
+mov ebx, ecx
+
+for:
+and ecx, ebx
+jz suma
+sub ebx, 2
+
+suma:
+add eax, ecx
+loop for
+
+add eax, 48
+
+mov [resultado], eax
+
+mov eax, 4
+mov ebx, 1
+mov ecx, resultado
+mov edx, 1
+int 0x80
+
+mov eax, 1
+mov ebx, 0
+int 0x80
+```
 
 El programa define una sección de datos y declara una variable llamada "resultado".
 Luego, se define una sección de texto y se declara una etiqueta "_start" como el punto de entrada del programa.
@@ -232,54 +306,125 @@ En cada iteración del bucle, se comprueba si "ecx" y "ebx" tienen algún bit en
 Luego, se agrega el valor de "ecx" a "eax", y se utiliza la instrucción "loop" para repetir el bucle hasta que "ecx" se vuelve cero.
 Después de salir del bucle, el programa agrega el valor ASCII correspondiente a "eax", lo mueve a la variable "resultado", y lo imprime en la consola utilizando una llamada al sistema "int 0x80".
 Finalmente, el programa sale mediante otra llamada al sistema "int 0x80".
-Resultados
-image
 
-Análisis
+## Resultados
+```
+4
+```
+
+## Análisis
 El uso de la estructura de control "for" en lenguaje ensamblador permite una programación más eficiente y controlada. Aunque el código puede resultar difícil de leer y entender para programadores no familiarizados con el lenguaje ensamblador, proporciona un mayor control sobre el hardware y la memoria del sistema, lo que lo hace útil en aplicaciones de bajo nivel y de alto rendimiento.
 
-Conclusiones
+## Conclusiones
 En conclusión, la instrucción loop es una herramienta útil para implementar ciclos en lenguaje ensamblador. Permite repetir un conjunto de instrucciones un número específico de veces, utilizando el registro de contador de ciclo. Es importante tener en cuenta que el uso incorrecto de esta instrucción puede provocar un bucle infinito o un comportamiento inesperado del programa. Por lo tanto, es necesario conocer bien cómo funciona esta instrucción y cómo integrarla adecuadamente en el código ensamblador.
 
-Práctica 6 - Procedimientos
-Resumen
+# Práctica 6 - Procedimientos
+## Resumen
 La siguiente práctica muestra el uso de procedimientos en ensamblador.
 
-Objetivo
+## Objetivo
 Conocer el funcionamiento de los procedimientos en ensamblador.
 
-Introducción
+## Introducción
 Los procedimientos de ensamblador son una parte fundamental de la programación en ensamblador. Un procedimiento es un conjunto de instrucciones que realizan una tarea específica dentro de un programa más grande. Los procedimientos permiten a los programadores escribir código modular, reutilizable y fácil de mantener, ya que pueden ser llamados desde diferentes partes del programa y se encargan de realizar tareas específicas sin que el programador tenga que preocuparse por los detalles internos de cómo se realiza la tarea.
 
-Metodología
-carbon (4) La práctica muestra como imprimir un mensaje utilizando procedimientos.
+## Metodología
+```
+section .data
+msg1 db "mensaje 1", 0xA, 0xD
+len1 equ $-msg1
+msg2 db "mensaje 2", 0xA, 0xD
+
+section .text
+global _start
+
+imprimer:
+mov eax, 4
+mov ebx, 1
+
+int 0x80
+ret
+
+_start:
+mov ecx, msg1
+mov edx, len1
+
+call imprime
+
+mov eax, 1
+mov ebx, 0
+int 0x80
+```
+
+La práctica muestra como imprimir un mensaje utilizando procedimientos.
 
 Primero se declaran las variables para guardar los mensajes. También se crean variables para guardar la longitud de las cadenas.
 Se define la función para imprimir. Esta función tiene las instrucciones que se repiten cada de que se quiere imprimir en consola.
 En el procedimiento principal (_start) se mueven los datos que se necesitan imprimir a los registros correspondientes.
 Se llama al procedimiento para imprimir usando la palabra CALL.
 La función para imprimir retorna utilizando la palabra RET. Es útil porque no hay que utilizar saltos para regresar al punto donde se llamó el procedimiento.
-Resultados
-image
 
-Análisis
+Resultados
+
+```
+mensaje 1
+```
+
+## Análisis
 La práctica muestra cómo utilizar procedimientos para imprimir mensajes en ensamblador. Se utilizan variables para almacenar los mensajes y se define una función para imprimirlos. En el procedimiento principal, se mueven los datos necesarios y se llama al procedimiento para imprimir. La función para imprimir retorna utilizando RET para volver al punto de llamada.
 
-Conclusión
+## Conclusión
 En conclusión, los procedimientos son una herramienta esencial en la programación en ensamblador ya que permiten escribir código modular y reutilizable. Al utilizar procedimientos, los programadores pueden dividir su código en tareas más pequeñas y fáciles de entender, lo que facilita la creación y mantenimiento de programas complejos. Además, los procedimientos pueden mejorar el rendimiento de un programa al evitar la duplicación innecesaria de código y reducir la necesidad de saltos y desvíos en el flujo de control.
 
-Práctica 7 - Macros
-Resumen
+# Práctica 7 - Macros
+## Resumen
 En esta práctica se muestra el uso de las macros en ensamblador. La práctica consistió en imprimir en un ciclo cierta cantidad de veces un mensaje. La parte del código que hacía la función de impresión era la macro definida.
 
-Objetivo
+## Objetivo
 Conocer el concepto de macros en ensamblador
 
-Introducción
+## Introducción
 Las macros en ensamblador son una herramienta muy útil que permite simplificar y acelerar el proceso de programación en lenguaje ensamblador. Las macros son un conjunto de instrucciones que se pueden definir y llamar varias veces en un programa. Estas instrucciones pueden ser comandos complejos que se repiten con frecuencia en el código, lo que hace que el programa sea más fácil de leer, mantener y modificar. Además, las macros permiten crear bloques de código reutilizables que pueden ser compartidos por varios programas. El uso de macros en ensamblador puede ayudar a reducir errores de programación y mejorar la eficiencia del código.
 
-Metodología
-carbon (5) Este código está escrito en el lenguaje ensamblador x86 y tiene como objetivo imprimir el mensaje "Hello, world!" en la pantalla tres veces y luego salir del programa.
+## Metodología
+```
+$macro print 2
+mov eax, 4
+mov ebx, 1
+mov ecx, %1
+mov edx, %2
+int 0x80
+%endmacro
+
+%macro exit 0
+mov eax, 1
+mov ebx, 0
+int 0x80
+%endmacro
+
+section .bss
+num resb1
+
+section .data
+msg db "Hello, worlod!", 0xa
+len equ $ - msg
+
+section .text 
+global _start
+
+_start:
+mov ecx, 3
+
+for:
+mov[num], ecx
+print msg, len
+mov ecx, [num]
+loop for
+
+exit
+```
+
+Este código está escrito en el lenguaje ensamblador x86 y tiene como objetivo imprimir el mensaje "Hello, world!" en la pantalla tres veces y luego salir del programa.
 
 Primero se define una macro llamada "print" que toma dos argumentos y utiliza la llamada al sistema "int 0x80" para imprimir una cadena de caracteres en la pantalla. Luego se define otra macro llamada "exit" que utiliza la misma llamada al sistema para salir del programa.
 
@@ -290,14 +435,16 @@ En la sección ".text", se declara la etiqueta global "_start" que es el punto d
 Luego, se utiliza un bucle "for" para imprimir el mensaje tres veces. Dentro del bucle, se mueve el valor de "ecx" a la variable "num" y se llama a la macro "print" para imprimir el mensaje. Después, se vuelve a mover el valor de "num" a "ecx" y se utiliza la instrucción "loop" para repetir el bucle hasta que "ecx" se convierta en cero.
 
 Resultados
-image
+```
+Hello, world!
+Hello, world!
+Hello, world!
+```
 
-Análisis
+## Análisis
 Fue necesario almacenar temporalmente el valor de ecx en una variable porque este registro se utiliza para el loop y además para imprimir en pantalla.
 
-Conclusión
+## Conclusión
 Las macros son una característica útil de los lenguajes ensambladores que permiten definir secuencias de instrucciones que pueden ser reutilizadas en diferentes partes de un programa. En el código que se proporcionó, se definieron dos macros: "print" y "exit". La macro "print" se utiliza para imprimir una cadena de caracteres en la pantalla, mientras que la macro "exit" se utiliza para salir del programa.
 
 Las macros permiten a los programadores escribir código más legible y fácil de entender, ya que pueden utilizar nombres significativos para las secuencias de instrucciones en lugar de repetir las mismas instrucciones una y otra vez. Además, las macros pueden ayudar a reducir los errores y el tiempo de desarrollo al permitir a los programadores escribir código más eficiente y modular.
-
-En conclusión, las macros son una herramienta útil para los programadores de lenguaje ensamblador, ya que permiten definir secuencias de instrucciones reutilizables que pueden mejorar la legibilidad y la eficiencia del código.
