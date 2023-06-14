@@ -1,4 +1,4 @@
-#Operación lógica AND
+# Operación lógica AND
 ## Resumen
 En esta práctica se presenta un programa en ensamblador que realiza una operación lógica AND entre dos valores y muestra el resultado en pantalla. El resultado obtenido se convierte en su representación ASCII y se muestra como una cadena de caracteres.
 
