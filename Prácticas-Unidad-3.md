@@ -1,14 +1,15 @@
-Práctica No. 1 - Operación lógica AND
-Resumen
+# Práctica No. 1 - Operación lógica AND
+## Resumen
 En esta práctica se presenta un programa en ensamblador que realiza una operación lógica AND entre dos valores y muestra el resultado en pantalla. El resultado obtenido se convierte en su representación ASCII y se muestra como una cadena de caracteres.
 
-Objetivo
+## Objetivo
 El objetivo de esta práctica es familiarizarse con el funcionamiento de las operaciones lógicas en ensamblador.
 
-Introducción
+## Introducción
 En el lenguaje ensamblador, una de las operaciones lógicas más comunes es la operación AND. Esta operación se utiliza para realizar una operación lógica bit a bit entre dos valores, en la que el resultado es verdadero si ambos bits correspondientes son verdaderos. En ensamblador, la operación AND se representa por la instrucción "AND", que toma dos operandos y realiza la operación lógica AND entre ellos. La operación AND es ampliamente utilizada en la programación de bajo nivel para realizar tareas como la limpieza de bits específicos en un registro, el enmascaramiento de bits para obtener ciertos valores y la comparación de bits específicos en dos valores. La comprensión de las operaciones AND en ensamblador es fundamental para cualquier persona que desee programar en este lenguaje de bajo nivel.
 
-Metodología
+## Metodología
+```
 section .data
 msg db "El resultado es: ", 0x0A, 0x0D
 lonmsg equ $ - msg
@@ -44,72 +45,150 @@ _start:
     mov eax, 1
     xor ebx, ebx
     int 0x80
-Resultados
+```
+
+## Resultados
 image Análisis El programa hace uso de la instrucción AND para realizar una operación a nivel de bits donde el resultado será 1 solo si ambos bits son 1.
 
-Conclusión
+## Conclusión
 En conclusión, la operación AND en lenguaje ensamblador es una de las operaciones lógicas más importantes y frecuentemente utilizadas en la programación de bajo nivel. Permite realizar operaciones bit a bit entre dos valores y obtener resultados verdaderos solo cuando ambos bits correspondientes son verdaderos.
 
-Práctica #2 - Operación lógica OR
-Resumen
+# Práctica #2 - Operación lógica OR
+## Resumen
 El programa realiza una operación lógica OR entre dos valores, convierte el resultado a su representación ASCII y lo muestra por pantalla junto con una cadena de caracteres.
 
-Objetivo
+## Objetivo
 Conocer y aplicar el funcionamiento de realizar operaciones lógicas para ayudar a resolver pequeñas problemáticas con ayuda de ensamblador.
 
-Introducción
+## Introducción
 La operación OR es una operación lógica comúnmente utilizada en el lenguaje ensamblador para realizar una operación bit a bit entre dos valores. Esta operación devuelve un resultado verdadero si al menos uno de los bits correspondientes es verdadero. La operación OR se representa por la instrucción "OR" en ensamblador y se utiliza en una variedad de tareas de programación de bajo nivel, como la configuración de bits específicos en un registro y la combinación de máscaras de bits para obtener ciertos valores.
 
-Metodología
-carbon El código del programa está dividido en diferentes secciones, cada una con un propósito específico. En la sección .data se define un mensaje que será impreso en pantalla, junto con dos caracteres especiales para indicar un salto de línea y un retorno de carro. La constante "lonmsg" indica la longitud del mensaje. En la sección .bss se reserva un espacio de memoria para almacenar el resultado de una operación. El código principal del programa se encuentra en la sección .text y comienza con una etiqueta "_start" que se marca como global. En este caso, el programa realiza una operación lógica OR entre los valores 2 y 1, convierte el resultado en su representación ASCII y lo guarda en la memoria reservada en la sección .bss. Luego, se utiliza una interrupción del sistema operativo para imprimir el mensaje y el valor almacenado en la variable resultado. Finalmente, el programa termina con otra interrupción del sistema operativo para salir del programa. Para realizar estas interrupciones, el programa carga los registros necesarios.
+## Metodología
+```
+section .data
+   msg db "El resultado es: ", 0x0A, 0x0D
+   lonmsg equ $-msg
 
-Resultados
-image
+section .bss
+   resultado resb 1
 
-Análisis
+section .text
+   global _start
+
+_start:
+mov al, 2
+mov bl, 1
+or al, bl
+add al, 48
+mov[resultado], al
+
+mov eax, 4
+mov ebx, 1
+mov ecx, msg
+mov edx, lonmsg
+int 0x80
+
+mov eax, 4
+mov ebx, 1
+mov ecx, resultado
+mov edx, 1
+int 0x80
+
+mov eax, 1
+mov ebx, 0
+int 0x80
+```
+El código del programa está dividido en diferentes secciones, cada una con un propósito específico. En la sección .data se define un mensaje que será impreso en pantalla, junto con dos caracteres especiales para indicar un salto de línea y un retorno de carro. La constante "lonmsg" indica la longitud del mensaje. En la sección .bss se reserva un espacio de memoria para almacenar el resultado de una operación. El código principal del programa se encuentra en la sección .text y comienza con una etiqueta "_start" que se marca como global. En este caso, el programa realiza una operación lógica OR entre los valores 2 y 1, convierte el resultado en su representación ASCII y lo guarda en la memoria reservada en la sección .bss. Luego, se utiliza una interrupción del sistema operativo para imprimir el mensaje y el valor almacenado en la variable resultado. Finalmente, el programa termina con otra interrupción del sistema operativo para salir del programa. Para realizar estas interrupciones, el programa carga los registros necesarios.
+
+## Resultados
+```
+El resultado es:
+3
+```
+
+## Análisis
 El resultado es un 3 porque ambos números 2 y 1 tienen un bit en 1. Al realizar la operación OR nos queda el número 3 que en número binario contiene dos 1 al inicio.
 
-Conclusión
+## Conclusión
 La operación OR es una operación lógica comúnmente utilizada en el lenguaje ensamblador y otras áreas de la programación para realizar una operación bit a bit entre dos valores. Esta operación devuelve un resultado verdadero si al menos uno de los bits correspondientes es verdadero
 
-Práctica #3 - Par o impar
-Resumen
+# Práctica #3 - Par o impar
+## Resumen
 Este programa en lenguaje ensamblador verifica si un número es par o impar y muestra el resultado en la pantalla. Utiliza la operación lógica AND para comprobar si el número es divisible por dos y, en función del resultado obtenido, salta a diferentes partes del código. De esta manera, el programa utiliza las operaciones lógicas en ensamblador para resolver un problema específico y mostrar el resultado en la pantalla utilizando las funciones del sistema operativo.
 
-Objetivo
+## Objetivo
 Aplicar conocimientos de saltos condicionales y de operaciones lógicas dando resolución a una pequeña problemática.
 
-Introducción
+## Introducción
 Los saltos condicionales en ensamblador son instrucciones que permiten al programa tomar diferentes caminos o "saltar" a diferentes secciones de código, dependiendo de una condición específica. Estas condiciones se basan en el estado de los registros o flags del procesador, que se modifican por instrucciones previas.
 
 Por ejemplo, la instrucción "je" (jump if equal) salta a una etiqueta específica si el último resultado de comparación fue igual. La instrucción "jne" (jump if not equal) salta si el resultado fue diferente. Otras instrucciones condicionales comunes incluyen "jg" (jump if greater), "jl" (jump if less), "jge" (jump if greater or equal) y "jle" (jump if less or equal).
 
 Estas instrucciones condicionales se utilizan comúnmente en combinación con operaciones lógicas y comparaciones para tomar decisiones en tiempo de ejecución y permitir que el programa tome diferentes caminos en función de las condiciones actuales. La comprensión y aplicación adecuada de los saltos condicionales es esencial para la programación en ensamblador y la resolución de problemas específicos.
 
-Metodología
-carbon (1)
+## Metodología
+```
+section .data
 
-Resultados
-image
+msg2 db "Es par", 10, 13
+lonmsg2 equ $-msg2
+msg3 db "es impart", 10, 13
+lonmsg equ $-msg3
 
-Análisis
+section .text
+global _start
+
+_start_
+mov al, 7
+mov bl, 1
+
+and al, bl
+
+jz espar
+
+mov eax, 4
+mov ebx, 1
+mov ecx, msg3
+mov edx, lonmsg3
+int 0x80
+
+jmp salir
+
+espar:
+mov eax, 4
+mov ebx, 1
+mov ecx, msg2
+mov edx, lonmsg2
+int 0x80
+
+salir:
+mov eax, 1
+mov ebx, 0
+int 0x90
+```
+## Resultados
+```
+Es impar
+```
+
+## Análisis
 Se utilizaron conceptos aprendidos en prácticas pasadas para determinar si un número es par o impar partiendo de la premisa de que cualquier número impar tendrá el bit que esta más a la derecha en 1.
 
-Conclusión
+## Conclusión
 En resumen, los saltos condicionales en ensamblador son esenciales para la programación y la resolución de problemas específicos. Permiten a los programas tomar decisiones en tiempo de ejecución y saltar a diferentes secciones de código en función de las condiciones actuales. La comprensión y aplicación adecuada de los saltos condicionales es fundamental para el desarrollo de programas eficientes y efectivos en lenguaje ensamblador.
 
-Practica #4 - If
-Resumen
+# Practica #4 - If
+## Resumen
 El código es un programa que compara dos números y muestra el resultado en la pantalla. Utiliza diferentes acciones que se pueden hacer en lenguaje ensamblador, como mover valores de un lugar a otro, comparar valores, saltar a diferentes lugares en el programa según ciertas condiciones, y mostrar el resultado en la pantalla utilizando una interrupción en el sistema operativo.
 
-Objetivo
+## Objetivo
 Conocer y aplicar las estructuras de control en lenguaje ensamblador de manera similar a como sucedería en otros lenguajes de programación.
 
-Introducción
+## Introducción
 Los saltos condicionales en ensamblador son instrucciones que permiten al programa tomar diferentes caminos o "saltar" a diferentes secciones de código, dependiendo de una condición específica. Estas condiciones se basan en el estado de los registros o flags del procesador, que se modifican por instrucciones previas.
 
-Metodología
-carbon (2)
+## Metodología
+``````
 
 Se define una variable llamada "resultado" de un byte de tamaño.
 Se declara la etiqueta "_start" como el punto de entrada del programa.
