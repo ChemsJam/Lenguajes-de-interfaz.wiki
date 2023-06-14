@@ -1,4 +1,4 @@
-# Práctica No. 1 - Operación lógica AND
+#Operación lógica AND
 ## Resumen
 En esta práctica se presenta un programa en ensamblador que realiza una operación lógica AND entre dos valores y muestra el resultado en pantalla. El resultado obtenido se convierte en su representación ASCII y se muestra como una cadena de caracteres.
 
@@ -53,7 +53,7 @@ image Análisis El programa hace uso de la instrucción AND para realizar una op
 ## Conclusión
 En conclusión, la operación AND en lenguaje ensamblador es una de las operaciones lógicas más importantes y frecuentemente utilizadas en la programación de bajo nivel. Permite realizar operaciones bit a bit entre dos valores y obtener resultados verdaderos solo cuando ambos bits correspondientes son verdaderos.
 
-# Práctica #2 - Operación lógica OR
+# Operación lógica OR
 ## Resumen
 El programa realiza una operación lógica OR entre dos valores, convierte el resultado a su representación ASCII y lo muestra por pantalla junto con una cadena de caracteres.
 
@@ -112,7 +112,7 @@ El resultado es un 3 porque ambos números 2 y 1 tienen un bit en 1. Al realizar
 ## Conclusión
 La operación OR es una operación lógica comúnmente utilizada en el lenguaje ensamblador y otras áreas de la programación para realizar una operación bit a bit entre dos valores. Esta operación devuelve un resultado verdadero si al menos uno de los bits correspondientes es verdadero
 
-# Práctica #3 - Par o impar
+# Par o impar
 ## Resumen
 Este programa en lenguaje ensamblador verifica si un número es par o impar y muestra el resultado en la pantalla. Utiliza la operación lógica AND para comprobar si el número es divisible por dos y, en función del resultado obtenido, salta a diferentes partes del código. De esta manera, el programa utiliza las operaciones lógicas en ensamblador para resolver un problema específico y mostrar el resultado en la pantalla utilizando las funciones del sistema operativo.
 
@@ -177,7 +177,7 @@ Se utilizaron conceptos aprendidos en prácticas pasadas para determinar si un n
 ## Conclusión
 En resumen, los saltos condicionales en ensamblador son esenciales para la programación y la resolución de problemas específicos. Permiten a los programas tomar decisiones en tiempo de ejecución y saltar a diferentes secciones de código en función de las condiciones actuales. La comprensión y aplicación adecuada de los saltos condicionales es fundamental para el desarrollo de programas eficientes y efectivos en lenguaje ensamblador.
 
-# Practica #4 - If
+# If
 ## Resumen
 El código es un programa que compara dos números y muestra el resultado en la pantalla. Utiliza diferentes acciones que se pueden hacer en lenguaje ensamblador, como mover valores de un lugar a otro, comparar valores, saltar a diferentes lugares en el programa según ciertas condiciones, y mostrar el resultado en la pantalla utilizando una interrupción en el sistema operativo.
 
@@ -250,7 +250,7 @@ Se usaron los saltos condicionales para implementar la estructura if/else de len
 Conclusión
 En conclusión, los saltos condicionales son fundamentales para la implementación de estructuras de control de flujo en lenguaje ensamblador, como el condicional if/else. A través de la comparación de valores y la utilización de instrucciones como jz y jnz, se pueden tomar decisiones en función del resultado de las comparaciones y saltar a diferentes partes del programa para ejecutar diferentes acciones. De esta manera, se pueden crear programas más complejos y con mayor funcionalidad en lenguaje ensamblador.
 
-# Practica #5 - For
+# For
 ## Resumen
 Este código es un programa que utiliza un bucle para hacer algunas operaciones matemáticas simples y luego mostrar los resultados en la pantalla. Se utilizan diferentes instrucciones para sumar y restar valores y se utilizan llamadas al sistema para imprimir los resultados en la consola. En resumen, el programa muestra cómo se pueden utilizar las instrucciones básicas de ensamblador para realizar operaciones matemáticas y mostrar los resultados en la pantalla.
 
@@ -318,7 +318,7 @@ El uso de la estructura de control "for" en lenguaje ensamblador permite una pro
 ## Conclusiones
 En conclusión, la instrucción loop es una herramienta útil para implementar ciclos en lenguaje ensamblador. Permite repetir un conjunto de instrucciones un número específico de veces, utilizando el registro de contador de ciclo. Es importante tener en cuenta que el uso incorrecto de esta instrucción puede provocar un bucle infinito o un comportamiento inesperado del programa. Por lo tanto, es necesario conocer bien cómo funciona esta instrucción y cómo integrarla adecuadamente en el código ensamblador.
 
-# Práctica 6 - Procedimientos
+# Procedimientos
 ## Resumen
 La siguiente práctica muestra el uso de procedimientos en ensamblador.
 
@@ -376,7 +376,7 @@ La práctica muestra cómo utilizar procedimientos para imprimir mensajes en ens
 ## Conclusión
 En conclusión, los procedimientos son una herramienta esencial en la programación en ensamblador ya que permiten escribir código modular y reutilizable. Al utilizar procedimientos, los programadores pueden dividir su código en tareas más pequeñas y fáciles de entender, lo que facilita la creación y mantenimiento de programas complejos. Además, los procedimientos pueden mejorar el rendimiento de un programa al evitar la duplicación innecesaria de código y reducir la necesidad de saltos y desvíos en el flujo de control.
 
-# Práctica 7 - Macros
+# Macros
 ## Resumen
 En esta práctica se muestra el uso de las macros en ensamblador. La práctica consistió en imprimir en un ciclo cierta cantidad de veces un mensaje. La parte del código que hacía la función de impresión era la macro definida.
 
