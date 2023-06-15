@@ -46,7 +46,8 @@ int 0x80
 ```
 ## Resultados
 
-![Captura de pantalla de 2023-06-14 22-25-04](https://github.com/ChemsJam/Lenguajes-de-interfaz/assets/111895521/b8a55d42-5d87-45c7-985c-7e82783f0b7b)
+![Captura de pantalla de 2023-06-14 22-27-34](https://github.com/ChemsJam/Lenguajes-de-interfaz/assets/111895521/f686e3e4-91ac-4479-86a5-addd0a244f9d)
+
 
 ## Análisis
 
