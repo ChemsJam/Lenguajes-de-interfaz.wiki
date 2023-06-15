@@ -108,7 +108,7 @@ mov eax, 1
 mov ebx, 0
 int 0x80
 ```
-l programa se divide en diferentes secciones con propósitos específicos. La sección .data contiene el mensaje a imprimir y caracteres especiales. La sección .bss reserva memoria para almacenar el resultado. El código principal se encuentra en la sección .text, iniciando con la etiqueta "_start" y realizando una operación lógica OR entre 2 y 1. El resultado se convierte en su representación ASCII y se guarda en la memoria reservada. Luego, se utilizan interrupciones del sistema operativo para imprimir el mensaje y el valor del resultado. Finalmente, el programa termina con otra interrupción para salir. Se cargan los registros necesarios para realizar las interrupciones.
+El programa se divide en diferentes secciones con propósitos específicos. La sección .data contiene el mensaje a imprimir y caracteres especiales. La sección .bss reserva memoria para almacenar el resultado. El código principal se encuentra en la sección .text, iniciando con la etiqueta "_start" y realizando una operación lógica OR entre 2 y 1. El resultado se convierte en su representación ASCII y se guarda en la memoria reservada. Luego, se utilizan interrupciones del sistema operativo para imprimir el mensaje y el valor del resultado. Finalmente, el programa termina con otra interrupción para salir. Se cargan los registros necesarios para realizar las interrupciones.
 
 ## Resultados
 ```
